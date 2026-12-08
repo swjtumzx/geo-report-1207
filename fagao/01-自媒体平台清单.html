@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>自媒体平台清单</title><style>
+/* VOICE work manual, plain  IDEA a printed handbook page  PICTURE none: tables carry it  COLOUR white, ink, yellow highlight, slate  TYPE system CJK  LAYOUT one reading column */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#4a5866,#a9b4bf);--ln:light-dark(#d9dee3,#2b333b);--pan:light-dark(#f4f6f8,#171d23);--yl:light-dark(#fff1b8,#4a3f10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px max(4vw,16px);display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--sl);text-decoration:none;white-space:nowrap}nav a.on{color:var(--ink);font-weight:700}
+main{max-width:960px;margin:0 auto;padding:32px max(4vw,16px) 80px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:8px 0 18px;letter-spacing:-.01em}
+h2{font-size:24px;margin:44px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 8px}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--pan);border-left:4px solid var(--sl);color:var(--ink)}
+blockquote p{margin:4px 0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--pan);font-weight:600;white-space:nowrap}
+code{background:var(--pan);padding:1px 5px;border-radius:3px;font-size:14px;overflow-wrap:anywhere}
+pre{background:var(--pan);padding:14px;overflow-x:auto;border-radius:4px;line-height:1.6}pre code{padding:0;background:none}
+strong{background:linear-gradient(transparent 60%,var(--yl) 60%)}
+hr{border:0;border-top:1px dashed var(--ln);margin:36px 0}
+.draft{border:1.5px solid var(--ink);border-radius:6px;padding:4px 20px 18px;margin:28px 0;position:relative}
+.draft h2{border-top:0;margin-top:18px;padding-top:0}
+.cp{position:sticky;top:52px;float:right;margin-top:16px;min-height:40px;padding:0 16px;font:inherit;font-size:15px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+.cp:focus-visible{outline:3px solid #ffd84a}
+footer{color:var(--sl);font-size:14px;margin-top:48px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}th{white-space:normal}}
+</style></head><body><nav><a href="00-先看这个-怎么用.html" class="">先看这个-怎么用</a><a href="01-自媒体平台清单.html" class="on">自媒体平台清单</a><a href="02-媒体清单.html" class="">媒体清单</a><a href="03-字字动画发稿内容.html" class="">字字动画发稿内容</a><a href="04-OmniBoard发稿内容.html" class="">OmniBoard发稿内容</a><a href="06-各平台写法与AI抓取结构.html" class="">各平台写法与AI抓取结构</a><a href="05-12周排期.xlsx">12周排期（Excel）</a></nav><main><h1>自媒体平台清单：去哪发、怎么注册、发什么</h1>
+<p>这些平台<strong>都是免费的</strong>，自己注册自己发。排序依据是两次实测（11/30、12/07）里各家 AI 实际引用了哪些网站。</p>
+<blockquote>
+<p>账号现状（12/07 公开搜索）：知乎、头条、百家号上都没搜到我们官方账号发的内容。如果公司已经有账号，<strong>直接用老账号</strong>，把名字、头像、简介改成统一口径就行，不用重新注册。</p>
+</blockquote>
+<h2>一图看懂：哪个 AI 爱看哪个网站</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>被哪些 AI 引用（实测）</th>
+<th>重要程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知乎</td>
+<td>元宝、千问、DeepSeek、豆包</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>今日头条</td>
+<td>360 搜索、豆包、纳米 AI</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>百家号</td>
+<td>百度 AI 搜索、文心</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td>CSDN</td>
+<td>360 搜索、豆包、DeepSeek</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>微信公众号</td>
+<td>元宝（腾讯自家）</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>GitHub / Gitee</td>
+<td>千问、DeepSeek</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td>稀土掘金</td>
+<td>豆包</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>搜狐号 / 网易号</td>
+<td>豆包、360 搜索</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>什么值得买</td>
+<td>360 搜索</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>B站专栏 / 视频</td>
+<td>千问</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>飞书公开文档</td>
+<td>千问</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>百度百科 / 快懂百科</td>
+<td>几乎所有 AI 都会参考</td>
+<td>★★★★（但难上）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 1 周先注册前 5 个</strong>，其他的第 3～4 周再补。</p>
+<hr />
+<h2>1. 知乎 ★★★★★</h2>
+<ul>
+<li><strong>网址</strong>：zhihu.com（手机下载“知乎” App 也行）</li>
+<li><strong>注册什么</strong>：<strong>机构号</strong>（企业认证，名字旁边有蓝色认证标）。先用手机号注册个人号，然后在“设置 → 账号与安全 → 机构号申请”（或搜“知乎机构号申请”）按提示上传营业执照。认证可能要交年费，以页面显示为准。</li>
+<li><strong>账号名</strong>：字字动画TypeTale</li>
+<li><strong>发两种东西</strong>：</li>
+<li><strong>专栏文章</strong>（“写文章”按钮）：教程、版权流程、工具对比。</li>
+<li><strong>回答问题</strong>：在知乎搜“AI漫剧 工具”“小说转漫剧”“漫剧 版权”“漫剧 报白”，找浏览量大的问题去回答。<strong>这是 AI 最爱引用的形式。</strong></li>
+<li><strong>怎么写回答</strong>：开头一句话直接答问题；中间写步骤或对比表；结尾写“利益相关：我是字字动画团队的”，并带上官网 typetale.top。</li>
+<li><strong>注意</strong>：知乎很讨厌硬广，回答里不要放下载链接、二维码、微信号。只写官网网址就够了。</li>
+</ul>
+<h2>2. 今日头条（头条号） ★★★★★</h2>
+<ul>
+<li><strong>网址</strong>：mp.toutiao.com</li>
+<li><strong>注册</strong>：用手机号或抖音号登录 → 选“企业”类型 → 上传营业执照认证。</li>
+<li><strong>账号名</strong>：字字动画TypeTale（可以再注册一个“OmniBoard画布”，或先用一个号两个产品都发）</li>
+<li><strong>发什么</strong>：图文文章。头条喜欢<strong>带数字的标题</strong>，比如“2026 年 AI 漫剧工具实测：8 款对比”“小说改漫剧 5 步流程”。</li>
+<li><strong>小技巧</strong>：每篇配 3 张以上截图；文章打上标签“AI漫剧”“小说推文”“字字动画”。</li>
+<li><strong>注意</strong>：头条上已经有一条用户发的“#字字动画”视频，还有 36氪周榜的转载，说明这个词在头条有基础。</li>
+</ul>
+<h2>3. 百家号 ★★★★★</h2>
+<ul>
+<li><strong>网址</strong>：baijiahao.baidu.com</li>
+<li><strong>注册</strong>：用百度账号登录 → 选“企业”类型 → 上传营业执照。新号有“新手期”，前几篇审核慢、有每天篇数限制，正常现象。</li>
+<li><strong>为什么重要</strong>：百度 AI 搜索这次版权、教程题全是 0 分，它最信百度自家的百家号。</li>
+<li><strong>发什么</strong>：和头条同一篇文章可以直接发，标题可以改一下。</li>
+<li><strong>注意</strong>：百家号查重，<strong>同一篇最好先发百家号</strong>，再发其他平台；或者其他平台改改开头。</li>
+</ul>
+<h2>4. CSDN ★★★★</h2>
+<ul>
+<li><strong>网址</strong>：blog.csdn.net（右上角“创作”）</li>
+<li><strong>注册</strong>：手机号注册个人号即可，不用企业认证。</li>
+<li><strong>账号名</strong>：TypeTale官方 或 字字动画TypeTale</li>
+<li><strong>发什么</strong>：偏技术的教程，比如“字字动画接入本地 ComfyUI 出图教程”“用 Stable Diffusion 免费做漫剧”。CSDN 上已经有两篇别人写的 TypeTale 介绍，我们发官方版的可以盖过去。</li>
+<li><strong>注意</strong>：文章分类选“人工智能 / AIGC”，标签填“AIGC”“ComfyUI”“漫剧”。</li>
+</ul>
+<h2>5. 微信公众号 ★★★★</h2>
+<ul>
+<li><strong>网址</strong>：mp.weixin.qq.com</li>
+<li><strong>注册</strong>：选“服务号”或“订阅号”，企业认证每年 300 元（腾讯收费）。公司如果已经有公众号，直接用。</li>
+<li><strong>为什么重要</strong>：元宝是腾讯的，它主要读公众号文章。这次元宝是表现最好的平台（7/20）。</li>
+<li><strong>发什么</strong>：和知乎、头条一样的文章同步发。</li>
+<li><strong>小技巧</strong>：公众号菜单栏加一个“官网”入口，链接 typetale.top。</li>
+</ul>
+<h2>6. GitHub / Gitee ★★★★</h2>
+<ul>
+<li><strong>网址</strong>：github.com/TypeTale（官方已有）、gitee.com</li>
+<li><strong>现状</strong>：官方 GitHub 是 github.com/TypeTale/TypeTale。但 AI 还引用了两个<strong>不是我们的</strong>仓库：gitee.com/sdzcwqq/TypeTale、github.com/king5699/TypeTale（<strong>请技术同事确认这两个是不是自己人建的</strong>）。</li>
+<li><strong>要做</strong>：</li>
+<li>在 Gitee 也建一个官方组织“TypeTale”，放一个和 GitHub 一样的说明仓库。</li>
+<li>两边的 README（仓库首页说明）第一段写清楚：“字字动画（TypeTale）官方仓库，官网 typetale.top，杭州流年光影传媒有限公司”。</li>
+<li>如果那两个仓库不是我们的，在官方 README 里写“仅此为官方仓库”。</li>
+<li><strong>谁做</strong>：交给技术同事，十几分钟的事。</li>
+</ul>
+<h2>7. 稀土掘金 ★★★</h2>
+<ul>
+<li><strong>网址</strong>：juejin.cn</li>
+<li><strong>注册</strong>：手机号注册即可。</li>
+<li><strong>发什么</strong>：和 CSDN 同一篇技术教程。掘金是字节的，豆包会读。</li>
+</ul>
+<h2>8. 搜狐号、网易号 ★★★</h2>
+<ul>
+<li><strong>网址</strong>：mp.sohu.com、mp.163.com</li>
+<li><strong>注册</strong>：企业类型，上传营业执照。</li>
+<li><strong>发什么</strong>：头条那篇原样同步，工作量很小。豆包这次引用过搜狐，360 引用过网易。</li>
+</ul>
+<h2>9. 什么值得买 ★★★</h2>
+<ul>
+<li><strong>网址</strong>：post.smzdm.com（“发原创”）</li>
+<li><strong>发什么</strong>：偏“值不值、怎么省钱”的内容，比如“免费做 AI 漫剧：字字动画 + 本地显卡零成本出片”。这里已经有一篇别人写的字字动画入门教程。</li>
+<li><strong>注意</strong>：这个平台对“软广”审核严，要写成个人体验，开头声明身份。</li>
+</ul>
+<h2>10. B站专栏 / 视频 ★★★</h2>
+<ul>
+<li><strong>现状</strong>：公司已经有视频矩阵账号。</li>
+<li><strong>要做</strong>：在视频简介和专栏里<strong>写全名和官网</strong>：“用字字动画（TypeTale）制作，官网 typetale.top”。千问会读 B 站内容。</li>
+<li><strong>发什么</strong>：把文章里的教程录成视频，或者把现有作品的简介统一改一下。</li>
+</ul>
+<h2>11. 飞书公开文档 ★★</h2>
+<ul>
+<li><strong>为什么</strong>：千问这次引用了飞书文档。</li>
+<li><strong>要做</strong>：建一个飞书知识库“字字动画官方帮助中心”，设置成“互联网上所有人可阅读”，把常见问题、版权流程、教程放进去。可以把官网上的内容复制过去。</li>
+<li><strong>谁做</strong>：运营同事，半天。</li>
+</ul>
+<h2>12. 百度百科 / 快懂百科 ★★★★（难度高）</h2>
+<ul>
+<li><strong>为什么</strong>：几乎所有 AI 都把百科当“权威资料”。</li>
+<li><strong>难点</strong>：百科词条必须有<strong>第三方媒体报道</strong>作为参考资料，自己官网不算。目前能用的只有 36氪那篇。</li>
+<li><strong>建议顺序</strong>：先等有 2～3 篇媒体报道（见《02-媒体清单》），再申请“字字动画”和“杭州流年光影传媒有限公司”两个词条。</li>
+<li><strong>怎么申请</strong>：百度百科 baike.baidu.com 搜词条 → 没有就点“创建词条”；快懂百科（原头条百科）baike.com 同理。企业可以走“百科认证”通道，部分是收费的。</li>
+<li><strong>不要</strong>：找人代写百科、买百科，容易被删且有风险。</li>
+</ul>
+<hr />
+<h2>统一口径（每个平台都复制这些）</h2>
+<ul>
+<li><strong>账号名</strong>：字字动画TypeTale / OmniBoard画布</li>
+<li><strong>一句话介绍（字字动画）</strong>：字字动画（TypeTale）是一款免费的 AI 漫剧、AI 短剧、小说推文制作软件，同时提供漫剧版权申请与发行服务。官网 typetale.top。</li>
+<li><strong>一句话介绍（OmniBoard）</strong>：OmniBoard 是一张 AI 漫剧无限画布，剧本、分镜、生图、视频、配音、成片在一张画布上完成。官网 omniboard.tv。</li>
+<li><strong>公司</strong>：杭州流年光影传媒有限公司</li>
+<li><strong>两者关系</strong>：同一家公司的两个产品。字字动画是免费桌面软件，OmniBoard 是网页版画布。</li>
+</ul>
+<h2>注册完把账号链接发给技术同事</h2>
+<p>每个账号注册好后，把主页链接记下来，交给技术同事放进官网的“结构化数据”（sameAs）里。这样 AI 就知道这些账号都是官方的。需求单里已经写了这一条。</p><footer>GEO 发稿计划 · 2026 年 12 月 · 标【待确认】的地方发布前请找产品同事核对</footer></main><script>{
+const m=document.querySelector('main');const hs=[...m.querySelectorAll('h2')].filter(h=>h.textContent.startsWith('成稿')||h.textContent.startsWith('示范'));
+for(const h of hs){if(!h.textContent.startsWith('成稿'))continue;const box=document.createElement('section');box.className='draft';h.before(box);let n=h;const parts=[];while(n&&!(n!==h&&(n.tagName==='H2'||n.tagName==='HR'))){parts.push(n);n=n.nextElementSibling}
+const b=document.createElement('button');b.className='cp';b.type='button';b.textContent='复制全文';box.append(b);parts.forEach(p=>box.append(p));
+b.addEventListener('click',async()=>{const c=box.cloneNode(true);c.querySelectorAll('.cp,blockquote').forEach(x=>x.remove());c.querySelector('h2')?.remove();try{await navigator.clipboard.writeText(c.innerText.trim());b.textContent='已复制'}catch(e){const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中，按 Ctrl/Cmd+C'}setTimeout(()=>b.textContent='复制全文',2500)})}
+}</script></body></html>

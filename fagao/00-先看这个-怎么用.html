@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>先看这个-怎么用</title><style>
+/* VOICE work manual, plain  IDEA a printed handbook page  PICTURE none: tables carry it  COLOUR white, ink, yellow highlight, slate  TYPE system CJK  LAYOUT one reading column */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#4a5866,#a9b4bf);--ln:light-dark(#d9dee3,#2b333b);--pan:light-dark(#f4f6f8,#171d23);--yl:light-dark(#fff1b8,#4a3f10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--ln);padding:10px max(4vw,16px);display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--sl);text-decoration:none;white-space:nowrap}nav a.on{color:var(--ink);font-weight:700}
+main{max-width:960px;margin:0 auto;padding:32px max(4vw,16px) 80px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:8px 0 18px;letter-spacing:-.01em}
+h2{font-size:24px;margin:44px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 8px}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--pan);border-left:4px solid var(--sl);color:var(--ink)}
+blockquote p{margin:4px 0}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--pan);font-weight:600;white-space:nowrap}
+code{background:var(--pan);padding:1px 5px;border-radius:3px;font-size:14px;overflow-wrap:anywhere}
+pre{background:var(--pan);padding:14px;overflow-x:auto;border-radius:4px;line-height:1.6}pre code{padding:0;background:none}
+strong{background:linear-gradient(transparent 60%,var(--yl) 60%)}
+hr{border:0;border-top:1px dashed var(--ln);margin:36px 0}
+.draft{border:1.5px solid var(--ink);border-radius:6px;padding:4px 20px 18px;margin:28px 0;position:relative}
+.draft h2{border-top:0;margin-top:18px;padding-top:0}
+.cp{position:sticky;top:52px;float:right;margin-top:16px;min-height:40px;padding:0 16px;font:inherit;font-size:15px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+.cp:focus-visible{outline:3px solid #ffd84a}
+footer{color:var(--sl);font-size:14px;margin-top:48px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}th{white-space:normal}}
+</style></head><body><nav><a href="00-先看这个-怎么用.html" class="on">先看这个-怎么用</a><a href="01-自媒体平台清单.html" class="">自媒体平台清单</a><a href="02-媒体清单.html" class="">媒体清单</a><a href="03-字字动画发稿内容.html" class="">字字动画发稿内容</a><a href="04-OmniBoard发稿内容.html" class="">OmniBoard发稿内容</a><a href="06-各平台写法与AI抓取结构.html" class="">各平台写法与AI抓取结构</a><a href="05-12周排期.xlsx">12周排期（Excel）</a></nav><main><h1>先看这个：发稿计划怎么用</h1>
+<p>这个文件夹是给<strong>没做过 SEO 的人</strong>用的操作手册。照着做就行，不用懂技术。</p>
+<h2>一句话说清楚我们要干什么</h2>
+<p>现在有人问 AI“做漫剧用什么工具好”，AI 不会提到我们。原因很简单：<strong>AI 回答问题时，会先去网上搜文章，再照着文章回答</strong>。知乎、头条、CSDN 这些地方没有讲我们的文章，AI 就不知道我们。</p>
+<p>所以我们要做的就是：<strong>在 AI 常去看的网站上，发真正有用、写了“字字动画”或“OmniBoard”名字的文章。</strong></p>
+<h2>文件夹里有什么</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>讲什么</th>
+<th>什么时候看</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00-先看这个</td>
+<td>你正在看的这份：整体步骤、每周要做什么</td>
+<td>第一次</td>
+</tr>
+<tr>
+<td>01-自媒体平台清单</td>
+<td>12 个要注册的免费平台：怎么注册、发什么、注意什么</td>
+<td>第 1 周注册账号时</td>
+</tr>
+<tr>
+<td>02-媒体清单</td>
+<td>要花钱或要联系编辑的科技/行业媒体：联系方式怎么找、怎么问价、怎么谈</td>
+<td>第 3 周以后</td>
+</tr>
+<tr>
+<td>03-字字动画发稿内容</td>
+<td>20 个选题 + 12 篇可以直接复制发布的成稿</td>
+<td>每周发稿时</td>
+</tr>
+<tr>
+<td>04-OmniBoard发稿内容</td>
+<td>15 个选题 + 12 篇可以直接复制发布的成稿</td>
+<td>每周发稿时</td>
+</tr>
+<tr>
+<td>05-12周排期.xlsx</td>
+<td>Excel 表：每周发哪篇、发到哪里，做完选“✅ 已发”、贴链接；第二页登记各平台账号</td>
+<td>每周一</td>
+</tr>
+<tr>
+<td>06-各平台写法与AI抓取结构</td>
+<td><strong>写稿前必看</strong>：AI 喜欢什么结构、每个平台怎么改写，附同一篇稿子 4 个平台的示范</td>
+<td>每次写稿前</td>
+</tr>
+</tbody>
+</table></div>
+<h2>整体只有四步</h2>
+<h3>第 1 步：先把账号注册好（第 1 周，大约半天）</h3>
+<p>按《01-自媒体平台清单》，先注册<strong>最重要的 5 个</strong>：</p>
+<ol>
+<li>知乎（机构号）</li>
+<li>今日头条（头条号）</li>
+<li>百家号</li>
+<li>CSDN</li>
+<li>微信公众号（如果公司已经有，就不用新注册）</li>
+</ol>
+<p><strong>注册前先准备好这些东西</strong>，一次性办完：</p>
+<ul>
+<li>公司营业执照照片（杭州流年光影传媒有限公司）</li>
+<li>运营人的身份证和手机号</li>
+<li>统一的账号名：<strong>“字字动画TypeTale”</strong> 和 <strong>“OmniBoard画布”</strong>（每个平台都用这两个名字，不要一个平台一个叫法）</li>
+<li>统一的头像：字字动画 logo、OmniBoard logo</li>
+<li>统一的简介（复制下面这两段，各平台都用一样的）：</li>
+</ul>
+<blockquote>
+<p>字字动画（TypeTale）官方账号。免费的 AI 漫剧、AI 短剧、小说推文制作软件，提供漫剧版权申请与发行服务。官网 typetale.top，杭州流年光影传媒有限公司出品。</p>
+<p>OmniBoard 官方账号。AI 漫剧无限画布：剧本、分镜、生图、视频、配音、成片在一张画布完成。官网 omniboard.tv，与字字动画同属杭州流年光影传媒。</p>
+<p>为什么要统一？AI 是靠“名字 + 官网 + 公司”这三样把信息拼起来的。三个平台三种叫法，AI 就会以为是三家公司。</p>
+</blockquote>
+<h3>第 2 步：每周发 2～3 篇（从第 2 周开始）</h3>
+<ol>
+<li>打开《05-12周排期》，看这周发哪篇。</li>
+<li>去《03》或《04》找到那篇。<strong>有成稿的直接复制</strong>；只有提纲的，把提纲发给 Claude 说“帮我写成全文”。</li>
+<li>发到排期里写的平台。<strong>同一篇可以发到 3～4 个平台</strong>，但不要原样复制：按《06-各平台写法》改标题和开头（大约 15 分钟），或者直接跟 Claude 说“改成知乎版 / 头条版”。<strong>百家号最先发。</strong></li>
+<li>发完把文章链接贴回排期表，打勾。</li>
+</ol>
+<h3>第 3 步：联系 1～2 家媒体（第 3 周以后）</h3>
+<p>按《02-媒体清单》，挑 1～2 家先问价。<strong>不急，先把自媒体做起来</strong>，有几篇文章打底了，媒体报道才更有说服力。</p>
+<h3>第 4 步：每两周看一次效果</h3>
+<p>跟 Claude 说“复测一下 GEO”，Claude 会自动把 20 个问题再问一遍各家 AI，告诉你哪些题开始提到我们了。你只需要在需要扫码登录的时候扫一下。</p>
+<h2>发稿的 6 条规矩（很重要）</h2>
+<ol>
+<li><strong>每篇文章都要写全名</strong>：第一次出现写“字字动画（TypeTale）”“OmniBoard（omniboard.tv）”，后面可以简称。</li>
+<li><strong>每篇都带官网</strong>：typetale.top 或 omniboard.tv。不要写 zizidonghua.com、vividraft.com、omniboard.art。</li>
+<li><strong>公司名统一写</strong>：杭州流年光影传媒有限公司。</li>
+<li><strong>要有真东西</strong>：步骤、截图、价格、对比表。AI 最爱引用“第几步做什么”“多少钱”这种具体内容，空喊“行业领先”的文章 AI 不会引用。</li>
+<li><strong>用官方身份说话，不要假装路人</strong>。用官方账号发，或者在知乎回答开头写“利益相关：我是字字动画团队的”。假装用户写好评，被平台发现会封号，被 AI 引用了也会被人扒出来，得不偿失。</li>
+<li><strong>数字要核对</strong>。AI 会原样复述文章里的数字，写错了比不写更麻烦。文中标了【待确认】的地方，发之前一定找产品同事确认。</li>
+</ol>
+<h2>每周大概要花多少时间</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>谁</th>
+<th>做什么</th>
+<th>每周时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude</td>
+<td>写稿、改稿、复测 AI</td>
+<td>—</td>
+</tr>
+<tr>
+<td>运营同事</td>
+<td>复制粘贴发布、配图、回复评论</td>
+<td>2～3 小时</td>
+</tr>
+<tr>
+<td>产品同事</td>
+<td>核对文中的价格、功能</td>
+<td>半小时</td>
+</tr>
+<tr>
+<td>你</td>
+<td>看一眼排期、拍板媒体要不要花钱</td>
+<td>半小时</td>
+</tr>
+</tbody>
+</table></div>
+<h2>常见问题</h2>
+<p><strong>Q：一定要发 7800 篇吗？代理说要发那么多。</strong>
+不用。AI 只引用“有用、可信”的文章，灌水稿 AI 不看。一周 2～3 篇好文章，三个月 30 篇左右，比 7800 篇垃圾稿有用。</p>
+<p><strong>Q：多久能见效？</strong>
+自媒体文章被搜索引擎收录一般要 1～4 周，再被 AI 引用还要一段时间。一般 <strong>4～8 周</strong>能看到版权、教程类问题开始提到我们；“哪个平台好”这种最难的题，要 2～3 个月，而且需要媒体报道配合。</p>
+<p><strong>Q：发了被平台删了怎么办？</strong>
+多半是广告太硬。把“下载地址”“扫码”“加微信”这些删掉，只留官网网址，把文章写成教程，一般就能过。</p><footer>GEO 发稿计划 · 2026 年 12 月 · 标【待确认】的地方发布前请找产品同事核对</footer></main><script>{
+const m=document.querySelector('main');const hs=[...m.querySelectorAll('h2')].filter(h=>h.textContent.startsWith('成稿')||h.textContent.startsWith('示范'));
+for(const h of hs){if(!h.textContent.startsWith('成稿'))continue;const box=document.createElement('section');box.className='draft';h.before(box);let n=h;const parts=[];while(n&&!(n!==h&&(n.tagName==='H2'||n.tagName==='HR'))){parts.push(n);n=n.nextElementSibling}
+const b=document.createElement('button');b.className='cp';b.type='button';b.textContent='复制全文';box.append(b);parts.forEach(p=>box.append(p));
+b.addEventListener('click',async()=>{const c=box.cloneNode(true);c.querySelectorAll('.cp,blockquote').forEach(x=>x.remove());c.querySelector('h2')?.remove();try{await navigator.clipboard.writeText(c.innerText.trim());b.textContent='已复制'}catch(e){const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中，按 Ctrl/Cmd+C'}setTimeout(()=>b.textContent='复制全文',2500)})}
+}</script></body></html>
