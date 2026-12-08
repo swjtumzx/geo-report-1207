@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO 复测汇总 12月</title>
+<style>
+/* VOICE work: an internal audit for colleagues, plain and exact
+   IDEA an audit sheet: one row per AI platform, one box per question, ticked where we were named
+   PICTURE the 9 × 20 tick grid, grouped into four question types, totals at the right
+   COLOUR white ground, ink #101418, slate #4a5866, one yellow slab #ffd84a behind the key figure
+   TYPE Manrope for figures + Noto Sans SC for text
+   LAYOUT laptop: title and three figures across the top, grid full width below; phone: title, figures, grid with names above rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--sl:light-dark(#4a5866,#a9b4bf);--ln:light-dark(#d9dee3,#2b333b);--pan:light-dark(#f3f5f7,#171d23);--yl:#ffd84a;--hit:light-dark(#101418,#eef1f4);--half:light-dark(#9aa6b2,#66727e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1180px;margin:0 auto}
+h1{font:800 clamp(30px,4.4vw,46px)/1.12 Manrope,"Noto Sans SC",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:24em}
+h2{font:700 clamp(22px,2.6vw,28px)/1.25 Manrope,"Noto Sans SC",sans-serif;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:44em}
+.lede{font-size:17px;color:var(--sl);max-width:46em}
+.meta{font-size:14px;color:var(--sl);margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.fg{padding:16px 18px 18px 0;border-right:1px solid var(--ln)}
+.fg:last-child{border-right:0}
+.fg b{display:block;font:800 clamp(38px,5vw,56px)/1 Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.fg.key b{background:var(--yl);color:#101418;display:inline-block;padding:4px 10px 2px;margin-left:-2px}
+.fg span{display:block;font-size:15px;color:var(--sl);margin-top:8px}
+.grid{margin-top:8px}
+.gh,.gr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:14px;align-items:center}
+.gh{font-size:13px;color:var(--sl);padding-bottom:8px;border-bottom:1px solid var(--ln)}
+.gr{padding:9px 0;border-bottom:1px solid var(--ln)}
+.nm{font-weight:700;font-size:15px;line-height:1.3}
+.nm small{display:block;font-weight:400;font-size:13px;color:var(--sl)}
+.cells,.gh .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.c{aspect-ratio:1;max-width:26px;border:1.5px solid var(--sl);border-radius:3px}
+.c.h{background:var(--hit);border-color:var(--hit)}
+.c.r{background:repeating-linear-gradient(135deg,var(--half) 0 3px,transparent 3px 6px);border-color:var(--half)}
+.c.u{border:1.5px dashed var(--ln)}
+.tot{font:800 22px/1 Manrope,sans-serif;text-align:right;white-space:nowrap}
+.tot small{display:block;font:500 13px/1.4 "Noto Sans SC",sans-serif;color:var(--sl);margin-top:4px}
+.key-l{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--sl);margin-top:14px}
+.key-l i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.pan{background:var(--pan)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:22px 40px}
+.find{border-top:2px solid var(--ink);padding-top:12px}
+.find p{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:14px;color:var(--sl);font-weight:500;border-bottom:1.5px solid var(--ink)}
+td.p{white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:3px;background:var(--ink);color:var(--bg);white-space:nowrap}
+.tag.done{background:transparent;color:var(--sl);border:1px solid var(--ln)}
+.scroll{overflow-x:auto}
+ul{margin:0;padding-left:1.2em}
+li{margin-bottom:6px;max-width:44em}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.src span{border:1px solid var(--ln);padding:3px 10px;border-radius:3px;font-size:14px;white-space:nowrap}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--sl)}
+@media(max-width:600px){
+.gh{display:none}
+.gr{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.gr .cells{grid-column:1 / -1;grid-row:2;gap:8px}
+.cat{gap:3px}
+.fg{border-right:0;border-bottom:1px solid var(--ln)}
+table{font-size:14px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}
+.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--sl)}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="w">
+<div class="meta">GEO 自测 · 第 1 次复测 · 2026 年 12 月 7 日 · 内部资料</div>
+<h1>别人问“用什么工具做漫剧”时，没有一家 AI 推荐我们</h1>
+<p class="lede">同一组 20 个问题，问了 9 个 AI 入口。只有在问题里直接出现“字字动画”时，AI 才会说到我们。问到版权、发行，有两家开始引用我们的官网。OmniBoard 在所有 AI 那里都被认成了别的同名产品。</p>
+<div class="figs">
+<div class="fg key"><b>0</b><span>推荐类问题（“哪个平台好”“推荐什么工具”）被提到的次数，所有平台加起来</span></div>
+<div class="fg"><b>7 / 20</b><span>表现最好的元宝：20 题里提到我们 7 题，上次 11/30 是 5 题</span></div>
+<div class="fg"><b>6 / 6</b><span>问“OmniBoard 是什么”，答出来的全是别的同名产品</span></div>
+</div>
+</div>
+</header>
+
+<section class="band" style="padding-top:0">
+<div class="w">
+<h2>每个方格是一道题，涂黑表示 AI 的回答里提到了我们</h2>
+<div class="grid" id="grid"></div>
+<div class="key-l">
+<span><i class="c h" style="border-style:solid"></i>提到了我们</span>
+<span><i class="c"></i>没提到</span>
+<span><i class="c r"></i>用了我们官网的内容，但没写出品牌名</span>
+<span><i class="c u"></i>没测成</span>
+</div>
+<p class="meta" style="margin-top:14px">四组题：推荐 = 哪个平台好、推荐什么工具；教程 = 怎么做、怎么解决；版权发行 = 报白、授权、成本、分发；品牌 = 官网、免费吗、OmniBoard、和可灵比、公司。品牌题问题里本身带着我们的名字，提到是应该的，不算真本事。</p>
+</div>
+</section>
+
+<section class="band pan">
+<div class="w">
+<h2>五个发现</h2>
+<div class="cols">
+<div class="find"><h3>推荐类问题全军覆没</h3><p>AI 推荐的是橙星梦工厂、Tago Movie、LibTV、即梦、可灵、小云雀。它们的依据是知乎专栏、CSDN、GitHub、今日头条、塔猴这些第三方文章。我们在这些地方几乎没有内容，所以排不进去。</p></div>
+<div class="find"><h3>版权发行是最容易打进去的方向</h3><p>豆包、元宝在“七猫报白”“一键分发”这两道题里已经提到我们，引用的是官网的版权页。DeepSeek 有 3 道题也读了这些页面，但回答里没写“字字动画”。只要把品牌名写进版权页的第一段，就能多拿分。</p></div>
+<div class="find"><h3>OmniBoard 全部认错</h3><p>AI 把它说成 omniboard.dev、omniboard.cc、看板工具，甚至攀岩训练板。原因是 omniboard.tv 的正文全靠浏览器加载，搜索引擎和 AI 抓下来只看到大约 222 个字。</p></div>
+<div class="find"><h3>官网大多能答对，有一家答不出来</h3><p>多数平台能答出 typetale.top。360 纳米 AI 说“找不到官方网站”，百度 AI 还引用了 vividraft.com，这是我们自己的域名，内容和 omniboard.tv 一模一样。</p></div>
+<div class="find"><h3>公司名和产品连不上</h3><p>问“流年光影传媒是做什么的”，只有元宝答出了字字动画。其他几家只给出工商信息：成立一年、参保 0 人、开庭公告。豆包还说运营方是“杭州字字动画科技有限公司”，这一点要核实。</p></div>
+<div class="find"><h3>AI 引用了几个不是我们发的来源</h3><p>Gitee <code>sdzcwqq/TypeTale</code>、GitHub <code>king5699/TypeTale</code>、写着“非官方”的 ai3188.cn。百度 AI 提到“第三方插件曾有扣费不出图的问题”。这些都会影响 AI 怎么描述我们。</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="w">
+<h2>要做的事：先修网站，再在第三方平台发内容</h2>
+<p>网站的问题不修，发再多文章，AI 也会认错 OmniBoard、认错官网。下面这张表是给技术同事的，详细说明见《02-给技术同事的需求单》。</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>紧急程度</th><th>要做什么</th><th>为什么</th></tr></thead>
+<tbody id="todo"></tbody>
+</table>
+</div>
+<h3 style="margin-top:30px">内容要发在 AI 会去读的地方</h3>
+<p>这次 AI 回答引用最多的网站如下。百度 AI 的版权题全是 0，而百家号是百度最容易收录的来源。</p>
+<div class="src"><span>知乎专栏</span><span>CSDN</span><span>今日头条</span><span>百家号</span><span>GitHub / Gitee</span><span>塔猴</span><span>网易号</span><span>什么值得买</span></div>
+<p style="margin-top:14px">账号情况：公开搜索里没找到我们官方知乎号、头条号、百家号发的内容。头条上能搜到的都是别人写的：36氪周榜的转载、个人副业文章、一条打了“#字字动画”标签的用户视频。请管新媒体的同事确认一下我们现在有哪些号、是谁在管。</p>
+</div>
+</section>
+
+<section class="band pan">
+<div class="w">
+<h2>这件事可以自己做，不一定要签代理</h2>
+<p>代理方案是 17,800 元一年，只签一年，不接受三个月试用。对照这次测试，代理承诺的几项我们自己都能做；只有登上头部媒体的那几篇（3–5 篇）需要另外花钱。</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>工作</th><th>代理方案</th><th>自己做</th><th>谁来做</th></tr></thead>
+<tbody id="diy"></tbody>
+</table>
+</div>
+<p style="margin-top:14px">另外，代理自家的 AI 产品（360 纳米）连我们的官网都答不出来，谈判的时候可以拿这一点说。</p>
+</div>
+</section>
+
+<section class="band">
+<div class="w cols">
+<div>
+<h2>需要同事确认</h2>
+<ul>
+<li>Gitee <code>sdzcwqq/TypeTale</code>、GitHub <code>king5699/TypeTale</code> 是不是官方仓库</li>
+<li>“杭州字字动画科技有限公司”是否存在，和我们有没有关系</li>
+<li>元宝说的“发行抽成约 20%”“能上架抖音、红果”、算力单价，是否准确</li>
+<li>百度 AI 提到的“第三方插件扣费不出图”是从哪里来的</li>
+<li>我们现在有哪些知乎、头条、百家号账号，由谁管理</li>
+<li>问答页草稿《字字动画免费吗》里标了【待确认】的地方</li>
+</ul>
+</div>
+<div>
+<h2>这次测试怎么做的</h2>
+<ul>
+<li>同一组 20 题，用个人账号、新开对话逐题提问，保存了回答原文、引用链接和截图</li>
+<li>360 搜索看的是前 10 条结果，其余平台看 AI 回答</li>
+<li>千问：网页版有滑块验证，只测成 11 题，品牌题沿用 11/30 的结果</li>
+<li>Kimi：免费版一直提示“人太多”，只测成 3 题</li>
+<li>夸克：网页版没有 AI 搜索，电脑客户端不允许自动操作，这次没测</li>
+<li>下次复测约在 12/14，网站修完之后再测一次，看有没有变化</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band pan">
+<div class="w">原始数据在 <code>桌面/GEO/02-实测数据/复测-1207</code>，明细在《GEO自测追踪表.xlsx》的“复测记录”页。</div>
+</footer>
+
+<script>
+{
+// h=提到 n=没提到 r=读了官网没署名 u=没测成；四组各 5 题
+const rows=[
+ {n:'元宝',a:'nnnnn',b:'nnnnn',c:'nnhnh',d:'hhhhh',t:'7',was:'上次 5'},
+ {n:'豆包',s:'个人号',a:'nnnnn',b:'nnnnn',c:'nnhnn',d:'hhhhh',t:'6',was:'上次 6'},
+ {n:'DeepSeek',s:'开联网',a:'nnnnn',b:'nnnnn',c:'rrrnn',d:'hhhhh',t:'5',was:'首次测'},
+ {n:'百度 AI 搜索',a:'nnnnn',b:'nnnnn',c:'nnnnn',d:'hhhhh',t:'5',was:'首次测'},
+ {n:'360 纳米 AI',a:'nnnnn',b:'nnnnn',c:'nnnnn',d:'hhhhh',t:'5',was:'首次测'},
+ {n:'360 搜索',s:'前 10 条结果',a:'nnnnn',b:'nnnnn',c:'nnnnn',d:'hhhhn',t:'4',was:'上次 5'},
+ {n:'千问',s:'测成 11 题',a:'nnnnu',b:'nnnnu',c:'nnnuu',d:'hhhhh',t:'–',was:'品牌题为旧数据'},
+ {n:'Kimi',s:'测成 3 题',a:'nnuun',b:'uuuuu',c:'uuuuu',d:'uuuuu',t:'–',was:'免费版排队'},
+ {n:'夸克',a:'uuuuu',b:'uuuuu',c:'uuuuu',d:'uuuuu',t:'–',was:'没测成'}
+];
+const cell=s=>'<div class="cat">'+[...s].map(x=>`<i class="c ${x==='n'?'':x}"></i>`).join('')+'</div>';
+document.getElementById('grid').innerHTML=
+ '<div class="gh"><span>平台</span><div class="cats"><span>推荐</span><span>教程</span><span>版权发行</span><span>品牌</span></div><span style="text-align:right">提到题数</span></div>'+
+ rows.map(r=>`<div class="gr"><div class="nm">${r.n}${r.s?`<small>${r.s}</small>`:''}</div><div class="cells">${cell(r.a)}${cell(r.b)}${cell(r.c)}${cell(r.d)}</div><div class="tot">${r.t}<small>${r.was}</small></div></div>`).join('');
+
+const todo=[
+ ['P0','omniboard.tv 首页、价格页等改成搜索引擎能直接读到正文（预渲染）','AI 认错 OmniBoard 的根本原因'],
+ ['P0','zizidonghua.com 标题注明“API 服务，非官网”，页面写明官网是 typetale.top','千问把它当成了字字动画官网'],
+ ['P1','版权页第一段和标题写上“字字动画（TypeTale）”','DeepSeek 读了内容却没说出品牌名'],
+ ['P1','vividraft.com 全站跳转到 omniboard.tv','同一产品挂在两个域名上，AI 会当成两个来源'],
+ ['P1','omniboard.tv、zizidonghua.com 放真正的 llms.txt','现在返回的是网页空壳'],
+ ['P1','结构化数据补 sameAs、统一公司主体，两个站指向同一家公司','让 AI 把产品和公司连起来'],
+ ['P1','上线“字字动画免费吗”问答页','品牌题里最常被问到，草稿已写好'],
+ ['P2','在 360、百度、必应站长平台提交网站','加快收录'],
+ ['已完成','omniboard.art 跳转到 omniboard.tv','']
+];
+document.getElementById('todo').innerHTML=todo.map(r=>`<tr><td class="p" data-l="紧急程度"><span class="tag ${r[0]==='已完成'?'done':''}">${r[0]}</span></td><td data-l="要做什么">${r[1]}</td><td data-l="为什么">${r[2]}</td></tr>`).join('');
+
+const diy=[
+ ['每周问一遍 AI，看提到没有','包含','测试程序已写好，自动跑','Claude'],
+ ['修网站让 AI 读得懂','AI 官网（另建一个站）','直接修现有网站，见上表','技术同事 1–2 天'],
+ ['写文章','约 200 篇媒体稿 + 7,800 篇自媒体稿','每周 2–3 篇真正有用的内容（版权流程、教程）','Claude 写，运营发'],
+ ['在大媒体上露出','包含','挑 3–5 家头部媒体，按篇付费','需要时再决定'],
+ ['费用和期限','17,800 元 / 年，必须签一年','主要是人力时间，随时可以停','—']
+];
+document.getElementById('diy').innerHTML=diy.map(r=>`<tr><td class="p" data-l="工作">${r[0]}</td><td data-l="代理方案">${r[1]}</td><td data-l="自己做">${r[2]}</td><td data-l="谁来做">${r[3]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
